@@ -1,6 +1,6 @@
-# Endoorfina 45 — protótipo de fluxo (lógica & UX)
+# Endoorfina 45 — mockup visual (Mentor em chat + Dashboard)
 
-Este repositório contém um **protótipo funcional só de lógica e navegação**, construído a partir de `endoorfina-45-especificacao-ux.md`. Não há design system, marca ou estilo — os componentes usam CSS mínimo apenas para ficarem clicáveis e legíveis. O objetivo é testar a viabilidade do fluxo descrito na especificação antes de qualquer trabalho visual.
+Este repositório contém um **mockup de interface**, construído a partir de `docs/endoorfina-45-mockup-chat-dashboard.md`. Ele substitui o onboarding por formulário das versões anteriores por uma conversa com o "Mentor" em formato de chat, seguida de um dashboard diário — com a paleta escura/verde e as animações descritas na especificação.
 
 ## Rodando localmente
 
@@ -11,26 +11,24 @@ npm run dev
 
 Abre em `http://localhost:5173`.
 
-## O que está implementado (itens 1-4 da "Ordem recomendada de construção", seção 16)
+## O que está implementado
 
-- **Onboarding completo, Telas 0 a 9** — boas-vindas, criar a mudança (com sugestões e categoria inferida automaticamente), aviso de segurança para objetivos sensíveis, reconhecer a situação (4 perguntas, só a primeira obrigatória), definir o objetivo, declaração de compromisso (confirmada segurando o botão por 2s, com leitura em voz via Web Speech API), ponto de partida (perguntas diferentes para criar vs. reduzir um comportamento), descobrir o ciclo atual (gatilho, rotina atual, recompensa atual — com a explicação de cada conceito no momento do preenchimento, sem tutorial separado), construir a nova rotina (sugestão automática, sempre editável), preparar o ambiente (tarefa + lembrete opt-in, com a mensagem de contexto antes de pedir permissão de notificação) e o cartão de primeiro compromisso.
-- **Tela Hoje** — ação do dia, preparação, check-in, mensagem de retorno quando há dias seguidos "sem registro".
-- **Check-in diário** — Cumpri / Cumpri parcialmente / Não consegui, com pergunta de humor opcional, pergunta de obstáculo (sem linguagem de derrota) e sugestão de ajuste do sistema.
-- **Jornada** — progresso de 45 dias por ciclo (1: dias 1-15, 2: 16-30, 3: 31-45), contagem de cumpridos/parciais/não cumpridos/sem registro, marcos pessoais (sem ranking, sem pontuação competitiva) e, para caber no MVP, "Meu ciclo" e "Reflexões" agrupados na mesma tela (permitido pela seção 4 do documento).
-- **Segurança** — heurística de palavra-chave pra detectar objetivos sensíveis (álcool, fumo, substâncias, alimentação) e mostrar o aviso da seção 11 antes de criar o plano.
-- **Eventos de métrica** (seção 14) — registrados no console via `logic/events.ts`, prontos pra virar chamadas de SDK de analytics real.
+- **Chat com o Mentor** (`/mentor`) — 13 perguntas em 7 etapas (hábito, impacto, causa, preocupação, objetivo, período/ação/duração/dias, preparação, lembrete, emoção-recompensa, compromisso), com indicador de digitação, bolhas de mentor/usuário, chips de resposta rápida (única ou múltipla escolha, sempre com opção "Outro") e campo de texto livre nas perguntas abertas.
+- **Compromisso final** — resumo gerado a partir das respostas (`logic/mentor.ts: buildDeclaration`), confirmado com o gesto de **segurar por ~900ms** (preenchimento verde, vibração leve, ícone de check), seguido de uma transição de tela cheia antes de abrir o dashboard.
+- **Dashboard** (`/dashboard`) — saudação por horário, contador de moedas, progresso dos 45 dias por ciclo (1: dias 1-15, 2: 16-30, 3: 31-45), card da ação do dia com check-in, card de recompensa/moedas, estatísticas rápidas e card recolhível com a declaração ("Por que eu comecei").
+- **Check-in diário** — bottom sheet com 3 opções (Consegui / Fiz uma parte / Não consegui hoje), sempre com linguagem sem punição, e recompensa variável em moedas (nunca zero, maior quando o dia é cumprido).
+- **Navegação inferior** com 4 abas: Hoje (`/dashboard`), Jornada (`/jornada`), Conquistas (`/conquistas`) e Perfil (`/perfil`).
+- **Jornada** — os 3 ciclos de 15 dias, marcos (1 semana, fim de cada ciclo, jornada completa) e histórico de check-ins.
+- **Conquistas** — vitrine de moedas e teaser do "Mundo Endoorfina" (upsell), sem construir loja ou comunidade de fato.
+- **Perfil** — resumo do compromisso atual e botão de "reiniciar jornada" para facilitar testes repetidos do fluxo do Mentor.
 
-Nenhuma falha "zera" o progresso — não existe streak, coin ou penalidade neste protótipo, conforme a seção 8 ("o que evitar").
+## Simplificações assumidas (é um mockup de interface, não produção)
 
-Um bloco de **"ferramentas de teste"** na tela Hoje permite simular um dia sem check-in, pra dar pra ver o estado "sem registro" e a mensagem de retorno sem esperar dias reais.
+- Sem gravação de áudio real — a especificação prevê um modo de resposta por voz; aqui não foi implementado.
+- Sem "editar resposta anterior" por long-press — para recomeçar, use "Reiniciar jornada" em Perfil.
+- Sem persistência entre sessões — recarregar a página reinicia o estado (mesma limitação das versões anteriores).
+- Recompensa variável em moedas usa uma faixa aleatória simples, não uma curva de probabilidade desenhada.
 
-## O que ainda falta (itens 5-10 da ordem de construção)
+## Sobre as versões anteriores
 
-- Configuração de notificações (tela Perfil).
-- Revisões estruturadas dos dias 15, 30 e 45 (hoje, o dia 45 só sinaliza o fim da jornada).
-- Estados de edição de objetivo / nova jornada.
-- Persistência real entre sessões (hoje tudo é só em memória — recarregar a página reinicia o estado).
-
-## Sobre o protótipo anterior
-
-Uma versão anterior deste repositório explorava um modelo com "etapas de 15 dias", medalhas e Endoorfina Coins. A especificação atual não usa esse modelo no MVP (coins ficam para "versões posteriores", seção 12) — o modelo de dados e as telas foram reconstruídos do zero para seguir a especificação à risca. Os arquivos antigos (`Intro.tsx`, `HabitPicker.tsx`, `LoopSetup.tsx` etc.) foram esvaziados em vez de apagados, porque este ambiente não permite excluir arquivos — não são mais importados por `App.tsx`.
+Este repositório já passou por duas reconstruções completas do modelo de dados: uma primeira versão ad-hoc com moedas/medalhas, depois uma reconstrução seguindo `docs/endoorfina-45-especificacao-ux.md` (sem moedas, sem reset de progresso). Esta versão (mockup Mentor + Dashboard) é a terceira, e reintroduz moedas — agora como parte da experiência visual pedida na nova especificação. Os arquivos das duas versões anteriores (`Welcome.tsx`, `CreateChange.tsx`, `logic/journey.ts` etc.) foram esvaziados em vez de apagados, porque este ambiente não permite excluir arquivos — não são mais importados por `App.tsx`. `docs/endoorfina-45-especificacao-ux.md` continua no repositório como referência da lógica de check-in sem punição, que este mockup mantém.

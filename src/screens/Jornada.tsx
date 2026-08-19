@@ -1,73 +1,62 @@
-import { useNavigate } from 'react-router-dom'
-import { useAppState } from '../state/AppStateContext'
-import { JourneyTrack } from '../components/JourneyTrack'
-import { getMilestones } from '../logic/journey'
+// Aba "Jornada" da navegação inferior — visão dos 3 ciclos de 15 dias e
+// dos marcos alcançados. Reaproveita o nome do arquivo da versão anterior,
+// mas o conteúdo foi totalmente refeito para o modelo de dados do mockup
+// Mentor + Dashboard.
 
-/**
- * Tela Jornada — progresso, marcos e, pra caber no MVP (seção 4), também
- * "Meu ciclo" e "Reflexões" agrupados aqui em vez de telas próprias.
- */
+import { useAppState } from '../state/AppStateContext'
+import { BottomNavigation } from '../components/dashboard/DashboardUI'
+import { cicloAtual, CICLO_LABEL } from '../logic/mentor'
+
+const MILESTONES = [
+  { day: 7, label: '1 semana' },
+  { day: 15, label: 'Fim do Ciclo 1' },
+  { day: 30, label: 'Fim do Ciclo 2' },
+  { day: 45, label: 'Jornada completa' },
+]
+
 export function Jornada() {
   const { state } = useAppState()
-  const navigate = useNavigate()
-  const milestones = getMilestones(state)
+  const cicloDaVez = cicloAtual(state.currentDay)
 
   return (
-    <div className="screen">
-      <div className="kicker">Sua jornada</div>
-      <h1>Do dia 1 ao dia 45</h1>
+    <div className="dashboard-screen">
+      <div className="jornada-title">Sua jornada</div>
+      <div className="jornada-subtitle">Dia {state.currentDay} de {state.totalDays}</div>
 
-      <JourneyTrack state={state} />
-
-      <div className="milestones">
-        {milestones.map((m) => (
-          <div key={m.id} className={'milestone' + (m.achieved ? ' milestone-achieved' : '')}>
-            {m.label}
+      <div className="ciclos-row">
+        {[1, 2, 3].map((ciclo) => (
+          <div
+            key={ciclo}
+            className={`ciclo-chip ${ciclo < cicloDaVez ? 'ciclo-chip-feito' : ''} ${ciclo === cicloDaVez ? 'ciclo-chip-atual' : ''}`}
+          >
+            <div className="ciclo-chip-num">Ciclo {ciclo}</div>
+            <div>{CICLO_LABEL[ciclo as 1 | 2 | 3]}</div>
           </div>
         ))}
       </div>
 
-      {state.ciclo && state.novaRotina && (
-        <div className="reflection-block">
-          <div className="reflection-title">Meu ciclo</div>
-          <div className="cycle-summary">
-            <span>{state.ciclo.gatilho}</span>
-            <span className="cycle-summary-arrow">→</span>
-            <span>{state.ciclo.rotinaAtual}</span>
-            <span className="cycle-summary-arrow">→</span>
-            <span>{state.ciclo.recompensaAtual}</span>
-          </div>
-          <div className="summary-card">
-            Quando {state.novaRotina.quando}, vou {state.novaRotina.euVou} durante{' '}
-            {state.novaRotina.durante}, para sentir {state.novaRotina.paraSentir}.
-          </div>
-        </div>
-      )}
-
-      <div className="reflection-block">
-        <div className="reflection-title">Reflexões</div>
-        {state.declaracaoTexto && (
-          <p className="reflection-item">
-            <strong>Minha declaração:</strong> {state.declaracaoTexto}
-          </p>
-        )}
-        {state.reflexao.situacao && (
-          <p className="reflection-item">
-            <strong>Situação reconhecida:</strong> {state.reflexao.situacao}
-          </p>
-        )}
-        {state.pontoPartidaResumo && (
-          <p className="reflection-item">
-            <strong>Ponto de partida:</strong> {state.pontoPartidaResumo}
-          </p>
-        )}
+      <div className="milestones">
+        {MILESTONES.map((m) => (
+          <span key={m.day} className={`milestone ${state.currentDay >= m.day ? 'milestone-achieved' : ''}`}>
+            {m.label}
+          </span>
+        ))}
       </div>
 
-      <div className="actions">
-        <button type="button" className="btn btn-ghost" onClick={() => navigate('/hoje')}>
-          Voltar para Hoje
-        </button>
+      <div className="jornada-history-title">Check-ins recentes</div>
+      <div className="jornada-history">
+        {state.checkins.length === 0 && <div className="hint">Nenhum check-in ainda.</div>}
+        {[...state.checkins].reverse().slice(0, 10).map((c) => (
+          <div key={c.dia} className="jornada-history-row">
+            <span>Dia {c.dia}</span>
+            <span className={`checkin-tag checkin-tag-${c.resultado}`}>
+              {c.resultado === 'consegui' ? 'Consegui' : c.resultado === 'parcial' ? 'Parcial' : 'Não consegui'}
+            </span>
+          </div>
+        ))}
       </div>
+
+      <BottomNavigation />
     </div>
   )
 }

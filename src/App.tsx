@@ -1,67 +1,59 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
-import { Welcome } from './screens/Welcome'
-import { CreateChange } from './screens/CreateChange'
-import { SafetyWarning } from './screens/SafetyWarning'
-import { Recognize } from './screens/Recognize'
-import { DefineGoal } from './screens/DefineGoal'
-import { Declaration } from './screens/Declaration'
-import { StartingPoint } from './screens/StartingPoint'
-import { DiscoverCycle } from './screens/DiscoverCycle'
-import { BuildNewRoutine } from './screens/BuildNewRoutine'
-import { PrepareEnvironment } from './screens/PrepareEnvironment'
-import { FirstCommitment } from './screens/FirstCommitment'
-import { Today } from './screens/Today'
-import { CheckIn } from './screens/CheckIn'
+import { Mentor } from './screens/Mentor'
+import { Dashboard } from './screens/Dashboard'
 import { Jornada } from './screens/Jornada'
+import { Conquistas } from './screens/Conquistas'
+import { Perfil } from './screens/Perfil'
 
-// Guarda simples: as telas de uso diário só abrem depois que o onboarding
-// (Telas 0-9) confirma o primeiro compromisso. Suficiente pra um protótipo
-// de fluxo — não é autenticação nem persistência real entre sessões.
-function RequireJourney({ children }: { children: JSX.Element }) {
+// Guarda simples: as telas do dashboard só abrem depois que o chat com o
+// Mentor termina com o gesto de segurar para confirmar. Suficiente pra um
+// protótipo de fluxo — não é autenticação nem persistência real entre
+// sessões (ver src/state/AppStateContext.tsx).
+function RequireCommitted({ children }: { children: JSX.Element }) {
   const { state } = useAppState()
-  if (!state.journeyStarted) return <Navigate to="/" replace />
+  if (!state.committed) return <Navigate to="/mentor" replace />
   return children
 }
 
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Welcome />} />
-      <Route path="/mudanca" element={<CreateChange />} />
-      <Route path="/aviso" element={<SafetyWarning />} />
-      <Route path="/reconhecer" element={<Recognize />} />
-      <Route path="/objetivo" element={<DefineGoal />} />
-      <Route path="/declaracao" element={<Declaration />} />
-      <Route path="/ponto-de-partida" element={<StartingPoint />} />
-      <Route path="/ciclo" element={<DiscoverCycle />} />
-      <Route path="/nova-rotina" element={<BuildNewRoutine />} />
-      <Route path="/preparar" element={<PrepareEnvironment />} />
-      <Route path="/compromisso" element={<FirstCommitment />} />
+      <Route path="/" element={<Navigate to="/mentor" replace />} />
+      <Route path="/mentor" element={<Mentor />} />
       <Route
-        path="/hoje"
+        path="/dashboard"
         element={
-          <RequireJourney>
-            <Today />
-          </RequireJourney>
-        }
-      />
-      <Route
-        path="/checkin"
-        element={
-          <RequireJourney>
-            <CheckIn />
-          </RequireJourney>
+          <RequireCommitted>
+            <Dashboard />
+          </RequireCommitted>
         }
       />
       <Route
         path="/jornada"
         element={
-          <RequireJourney>
+          <RequireCommitted>
             <Jornada />
-          </RequireJourney>
+          </RequireCommitted>
         }
       />
+      <Route
+        path="/conquistas"
+        element={
+          <RequireCommitted>
+            <Conquistas />
+          </RequireCommitted>
+        }
+      />
+      <Route
+        path="/perfil"
+        element={
+          <RequireCommitted>
+            <Perfil />
+          </RequireCommitted>
+        }
+      />
+      <Route path="*" element={<Navigate to="/mentor" replace />} />
     </Routes>
   )
 }

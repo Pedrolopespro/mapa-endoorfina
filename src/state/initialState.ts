@@ -1,29 +1,28 @@
 import type { AppState } from '../types'
 
+// Dados de demonstração — seção 13 da especificação.
 export const initialState: AppState = {
-  objetivo: null,
-  categoria: 'criar',
-  sensivel: false,
-  avisoSegurancaVisto: false,
-
-  reflexao: { situacao: '', impacto: '', causaPercebida: '', riscoNaoMudar: '' },
-
-  metaFinal: '',
-  motivoMeta: '',
-
-  declaracaoTexto: '',
-  declaracaoConfirmada: false,
-
-  pontoPartidaRespostas: {},
-  pontoPartidaResumo: '',
-
-  ciclo: null,
-  novaRotina: null,
-  preparacao: null,
-
-  journeyStarted: false,
-  diaAtual: 1,
+  journey: {
+    name: 'Pedro',
+    habit: null,
+    impact: [],
+    cause: null,
+    concern: null,
+    goal: null,
+    moment: null,
+    action: null,
+    duration: null,
+    days: [],
+    preparation: null,
+    reminder: null,
+    emotion: null,
+    rewardName: null,
+    declaration: null,
+  },
+  committed: false,
+  currentDay: 1,
+  totalDays: 45,
+  coins: 0,
   checkins: [],
-  todayChecked: false,
-  journeyComplete: false,
+  todayStatus: 'pendente',
 }
