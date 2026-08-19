@@ -25,6 +25,10 @@ export interface JourneyData {
   emotion: string | null
   rewardName: string | null
   declaration: string | null
+  /** Como a pessoa "assumiu" a declaração de fé em si mesma (Etapa 8):
+   * gravou a própria voz (simulado), confirmou que leu em voz alta sem
+   * gravar, ou nunca chegou a gravar/confirmar e só ouviu a voz do app. */
+  declarationMode: 'recorded_voice_mock' | 'read_aloud' | 'app_voice' | null
 }
 
 export type TodayStatus = 'pendente' | 'em_andamento' | 'concluido'
@@ -37,4 +41,9 @@ export interface AppState {
   coins: number
   checkins: CheckInRecord[]
   todayStatus: TodayStatus
+  /** Controla o "ritual" diário da declaração (seção "Abertura diária"):
+   * true depois que a pessoa já viu/ouviu a declaração no dia simulado
+   * atual — evita repetir o modal ao trocar de aba. Reseta com "Simular
+   * novo dia" no Perfil. */
+  dailyDeclarationCompleted: boolean
 }

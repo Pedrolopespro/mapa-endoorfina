@@ -362,6 +362,232 @@ body {
   text-align: right;
 }
 
+/* Etapa 8 — declaração de fé em si mesmo (chat) */
+.declaration-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faith-declaration-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.declaration-textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.faith-declaration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.declaration-invite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.declaration-invite-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recorder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recorder-teleprompter {
+  font-size: 15px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.teleprompter-word {
+  color: var(--text-secondary);
+}
+
+.teleprompter-word-read {
+  color: var(--green);
+}
+
+.recorder-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recorder-mic {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e05656;
+  flex-shrink: 0;
+  animation: recorder-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes recorder-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.recorder-waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  flex: 1;
+}
+
+.recorder-bar {
+  width: 3px;
+  height: 40%;
+  background: var(--green);
+  border-radius: 2px;
+  animation: recorder-bar 0.9s infinite ease-in-out;
+}
+
+@keyframes recorder-bar {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+.recorder-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.recorder-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--green);
+  color: #0c1409;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.player-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.player-track-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+}
+
+.player-track-fill-active {
+  width: 100%;
+  transition: width 4s linear;
+}
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reading-card-text {
+  font-size: 16px;
+}
+
+/* Ritual diário da declaração (dashboard) */
+.daily-declaration-modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg);
+  padding: 32px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100vh;
+  align-self: flex-start;
+}
+
+.daily-declaration-day {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.daily-declaration-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.daily-declaration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daily-declaration-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.compact-declaration-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.compact-declaration-quote {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
 .hold-confirm {
   position: relative;
   width: 100%;
@@ -944,4 +1170,15 @@ body {
   font-size: 11px;
   color: var(--text-secondary);
   margin-bottom: 8px;
+}
+
+.test-tools .btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.test-tools .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -6,13 +6,25 @@ import { useAppState } from '../state/AppStateContext'
 import { BottomNavigation } from '../components/dashboard/DashboardUI'
 
 export function Perfil() {
-  const { state, reset } = useAppState()
+  const { state, patch, reset } = useAppState()
   const navigate = useNavigate()
   const j = state.journey
 
   function handleReset() {
     reset()
     navigate('/mentor')
+  }
+
+  // Controle de demonstração (seção "Regras do mockup"): avança o dia
+  // simulado e libera de novo o ritual da declaração no Dashboard, sem
+  // precisar esperar um dia real passar.
+  function handleSimulateNewDay() {
+    patch({
+      currentDay: Math.min(state.currentDay + 1, state.totalDays),
+      todayStatus: 'pendente',
+      dailyDeclarationCompleted: false,
+    })
+    navigate('/dashboard')
   }
 
   return (
@@ -37,6 +49,9 @@ export function Perfil() {
 
       <div className="test-tools">
         <div className="test-tools-title">Ferramentas de teste</div>
+        <button type="button" className="btn btn-ghost" onClick={handleSimulateNewDay} disabled={state.currentDay >= state.totalDays}>
+          Simular novo dia (mostra o ritual da declaração de novo)
+        </button>
         <button type="button" className="btn btn-ghost" onClick={handleReset}>
           Reiniciar jornada (recomeça o chat com o Mentor)
         </button>

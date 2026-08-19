@@ -12,6 +12,7 @@ import {
   TodayActionCard,
 } from '../components/dashboard/DashboardUI'
 import { DailyCheckinSheet } from '../components/dashboard/DailyCheckinSheet'
+import { CompactDeclarationCard, DailyDeclarationModal } from '../components/dashboard/DeclarationRitual'
 import type { CheckInResultado } from '../types'
 
 // Recompensa variável (seção 10): entre 5 e 15 moedas por check-in,
@@ -25,7 +26,6 @@ function coinsFor(resultado: CheckInResultado): number {
 export function Dashboard() {
   const { state, patch } = useAppState()
   const [sheetOpen, setSheetOpen] = useState(false)
-  const [declOpen, setDeclOpen] = useState(false)
   const j = state.journey
 
   function handleCheckin(resultado: CheckInResultado) {
@@ -40,6 +40,14 @@ export function Dashboard() {
 
   return (
     <div className="dashboard-screen">
+      {!state.dailyDeclarationCompleted && j.declaration && (
+        <DailyDeclarationModal
+          journey={j}
+          currentDay={state.currentDay}
+          onDismiss={() => patch({ dailyDeclarationCompleted: true })}
+        />
+      )}
+
       <DashboardHeader name={j.name} coins={state.coins} />
 
       <JourneyProgressCard currentDay={state.currentDay} totalDays={state.totalDays} />
@@ -56,14 +64,7 @@ export function Dashboard() {
 
       <JourneyStats state={state} />
 
-      {j.declaration && (
-        <div className="declaration-card">
-          <button type="button" className="declaration-toggle" onClick={() => setDeclOpen((v) => !v)}>
-            {declOpen ? '▾' : '▸'} Por que eu comecei
-          </button>
-          {declOpen && <div className="declaration-text">{j.declaration}</div>}
-        </div>
-      )}
+      <CompactDeclarationCard journey={j} />
 
       {sheetOpen && <DailyCheckinSheet onSelect={handleCheckin} onClose={() => setSheetOpen(false)} />}
 

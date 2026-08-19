@@ -18,6 +18,7 @@ export const initialState: AppState = {
     emotion: null,
     rewardName: null,
     declaration: null,
+    declarationMode: null,
   },
   committed: false,
   currentDay: 1,
@@ -25,4 +26,5 @@ export const initialState: AppState = {
   coins: 0,
   checkins: [],
   todayStatus: 'pendente',
+  dailyDeclarationCompleted: false,
 }

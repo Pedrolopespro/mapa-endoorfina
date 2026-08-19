@@ -1,6 +1,6 @@
 # Endoorfina 45 — mockup visual (Mentor em chat + Dashboard)
 
-Este repositório contém um **mockup de interface**, construído a partir de `docs/endoorfina-45-mockup-chat-dashboard.md`. Ele substitui o onboarding por formulário das versões anteriores por uma conversa com o "Mentor" em formato de chat, seguida de um dashboard diário — com a paleta escura/verde e as animações descritas na especificação.
+Este repositório contém um **mockup de interface**, construído a partir de `docs/endoorfina-45-mockup-chat-dashboard-v1.1.md` (a v1.0, `docs/endoorfina-45-mockup-chat-dashboard.md`, continua no repo só como histórico). Ele substitui o onboarding por formulário das versões anteriores por uma conversa com o "Mentor" em formato de chat, seguida de um dashboard diário — com a paleta escura/verde e as animações descritas na especificação.
 
 ## Rodando localmente
 
@@ -13,19 +13,21 @@ Abre em `http://localhost:5173`.
 
 ## O que está implementado
 
-- **Chat com o Mentor** (`/mentor`) — 13 perguntas em 7 etapas (hábito, impacto, causa, preocupação, objetivo, período/ação/duração/dias, preparação, lembrete, emoção-recompensa, compromisso), com indicador de digitação, bolhas de mentor/usuário, chips de resposta rápida (única ou múltipla escolha, sempre com opção "Outro") e campo de texto livre nas perguntas abertas.
-- **Compromisso final** — resumo gerado a partir das respostas (`logic/mentor.ts: buildDeclaration`), confirmado com o gesto de **segurar por ~900ms** (preenchimento verde, vibração leve, ícone de check), seguido de uma transição de tela cheia antes de abrir o dashboard.
-- **Dashboard** (`/dashboard`) — saudação por horário, contador de moedas, progresso dos 45 dias por ciclo (1: dias 1-15, 2: 16-30, 3: 31-45), card da ação do dia com check-in, card de recompensa/moedas, estatísticas rápidas e card recolhível com a declaração ("Por que eu comecei").
+- **Chat com o Mentor** (`/mentor`) — 13 perguntas em 8 etapas (hábito, impacto, causa, preocupação, objetivo, período/ação/duração/dias, preparação, lembrete, emoção-recompensa, declaração de fé em si mesmo, compromisso), com indicador de digitação, bolhas de mentor/usuário, chips de resposta rápida (única ou múltipla escolha, sempre com opção "Outro") e campo de texto livre nas perguntas abertas.
+- **Declaração de fé em si mesmo** (Etapa 8, `components/chat/DeclarationFlow.tsx`) — o Mentor monta um texto de afirmação a partir das respostas (`logic/mentor.ts: buildDeclaration`), editável num card. Depois convida a pessoa a **falar em voz alta**: gravar (simulação com teleprompter, cronômetro e onda sonora, seguida de um player) ou apenas confirmar a leitura em voz alta (botão liberado após alguns segundos, evitando confirmação acidental).
+- **Compromisso final** — resumo gerado a partir das respostas, confirmado com o gesto de **segurar por ~900ms** (preenchimento verde, vibração leve, ícone de check), seguido de uma transição de tela cheia antes de abrir o dashboard.
+- **Dashboard** (`/dashboard`) — saudação por horário, contador de moedas, progresso dos 45 dias por ciclo (1: dias 1-15, 2: 16-30, 3: 31-45), card da ação do dia com check-in, card de recompensa/moedas, estatísticas rápidas e o card compacto "Meu compromisso comigo" com a declaração.
+- **Ritual diário da declaração** (`components/dashboard/DeclarationRitual.tsx`) — no primeiro acesso do dia simulado, um modal mostra a declaração antes da tarefa (ouvir com voz do app ou ler em voz alta), com "Começar meu dia" pra liberar o dashboard. Não repete ao trocar de aba no mesmo dia; fica sempre acessível depois no card compacto (dashboard e Jornada).
 - **Check-in diário** — bottom sheet com 3 opções (Consegui / Fiz uma parte / Não consegui hoje), sempre com linguagem sem punição, e recompensa variável em moedas (nunca zero, maior quando o dia é cumprido).
 - **Navegação inferior** com 4 abas: Hoje (`/dashboard`), Jornada (`/jornada`), Conquistas (`/conquistas`) e Perfil (`/perfil`).
-- **Jornada** — os 3 ciclos de 15 dias, marcos (1 semana, fim de cada ciclo, jornada completa) e histórico de check-ins.
+- **Jornada** — os 3 ciclos de 15 dias, marcos (1 semana, fim de cada ciclo, jornada completa), histórico de check-ins e a declaração completa.
 - **Conquistas** — vitrine de moedas e teaser do "Mundo Endoorfina" (upsell), sem construir loja ou comunidade de fato.
-- **Perfil** — resumo do compromisso atual e botão de "reiniciar jornada" para facilitar testes repetidos do fluxo do Mentor.
+- **Perfil** — resumo do compromisso atual, botão "Simular novo dia" (avança o dia e libera o ritual da declaração de novo, útil para testar sem esperar um dia real passar) e "Reiniciar jornada" para recomeçar o chat do zero.
 
 ## Simplificações assumidas (é um mockup de interface, não produção)
 
-- Sem gravação de áudio real — a especificação prevê um modo de resposta por voz; aqui não foi implementado.
-- Sem "editar resposta anterior" por long-press — para recomeçar, use "Reiniciar jornada" em Perfil.
+- A "gravação" da declaração é só uma encenação visual (cronômetro, onda sonora, player) — não captura áudio de verdade. "Ouvir com voz do aplicativo" usa a Web Speech API do navegador.
+- Sem "editar resposta anterior" por long-press nas perguntas do chat — para recomeçar, use "Reiniciar jornada" em Perfil.
 - Sem persistência entre sessões — recarregar a página reinicia o estado (mesma limitação das versões anteriores).
 - Recompensa variável em moedas usa uma faixa aleatória simples, não uma curva de probabilidade desenhada.
 

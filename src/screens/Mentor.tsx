@@ -2,13 +2,14 @@
 // do protótipo anterior. Segue o roteiro de src/data/mentorScript.ts:
 // cada pergunta aparece como mensagem do Mentor (com indicador de
 // digitação), o usuário responde por chips ou texto livre, e a resposta
-// vira uma bolha própria antes de avançar. Ao final, o resumo do
-// compromisso é confirmado com o gesto de segurar (seção 6 do mockup).
+// vira uma bolha própria antes de avançar. Na Etapa 8, a declaração de fé
+// em si mesmo tem seu próprio mini-fluxo (components/chat/DeclarationFlow).
+// Ao final, o resumo do compromisso é confirmado com o gesto de segurar
+// (seção 6 do mockup).
 //
-// Simplificações assumidas do mockup (é um protótipo de interface, não
-// produção): sem gravação de áudio real, sem "editar resposta anterior"
-// via long-press — reiniciar é feito pelo botão de reset no rodapé do
-// dashboard (fora deste arquivo).
+// Simplificação assumida do mockup (é um protótipo de interface, não
+// produção): sem "editar resposta anterior" via long-press nas perguntas
+// do chat — reiniciar é feito pelo botão de reset em Perfil.
 
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -27,6 +28,7 @@ import {
 import { CommitmentSummaryCard } from '../components/chat/CommitmentSummaryCard'
 import { HoldToConfirmButton } from '../components/chat/HoldToConfirmButton'
 import { CommitmentTransition } from '../components/chat/CommitmentTransition'
+import { DeclarationFlow } from '../components/chat/DeclarationFlow'
 import type { JourneyData } from '../types'
 
 interface Msg {
@@ -58,6 +60,15 @@ export function Mentor() {
   useEffect(() => {
     let cancelled = false
     setShowInput(false)
+
+    // A declaração precisa existir antes das falas do Mentor sobre ela
+    // (Etapa 8) — monta uma primeira versão a partir das respostas já
+    // dadas, editável em seguida no card.
+    if (step.id === 'declaration' && !journeyRef.current.declaration) {
+      journeyRef.current = { ...journeyRef.current, declaration: buildDeclaration(journeyRef.current) }
+      patch({ journey: journeyRef.current })
+    }
+
     const lines = step.lines(journeyRef.current)
 
     async function play() {
@@ -88,14 +99,25 @@ export function Mentor() {
     patch({ journey: updated })
     setMessages((prev) => [...prev, { id: `${step.id}-answer`, from: 'user', text: displayValue(value) }])
     setShowInput(false)
+    setStepIndex((i) => i + 1)
+  }
 
-    if (stepIndex + 1 < MENTOR_STEPS.length) {
-      setStepIndex((i) => i + 1)
-    } else {
-      const declaration = buildDeclaration(updated)
-      journeyRef.current = { ...updated, declaration }
-      patch({ journey: journeyRef.current })
-    }
+  // Etapa 8: depois de gravar/ler em voz alta, o Mentor confirma e segue
+  // para o resumo final do compromisso.
+  function handleDeclarationDone(text: string, mode: NonNullable<JourneyData['declarationMode']>) {
+    const updated = { ...journeyRef.current, declaration: text, declarationMode: mode }
+    journeyRef.current = updated
+    patch({ journey: updated })
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: 'declaration-confirm',
+        from: 'mentor',
+        text: 'Guarde essas palavras. Elas vão aparecer no início de cada novo dia para lembrar você do compromisso que assumiu.',
+      },
+    ])
+    setShowInput(false)
+    setTimeout(() => setStepIndex((i) => i + 1), 700)
   }
 
   function handleCommit() {
@@ -108,6 +130,7 @@ export function Mentor() {
 
   const input = typeof step.input === 'function' ? step.input(journeyRef.current) : step.input
   const isCommitStep = step.id === 'commit'
+  const isDeclarationStep = step.id === 'declaration'
 
   return (
     <div className="mentor-screen">
@@ -120,6 +143,10 @@ export function Mentor() {
         )}
         {typing && <TypingIndicator />}
 
+        {showInput && isDeclarationStep && (
+          <DeclarationFlow journey={journeyRef.current} onComplete={handleDeclarationDone} />
+        )}
+
         {showInput && isCommitStep && (
           <div className="commit-block">
             <CommitmentSummaryCard j={journeyRef.current} />
@@ -128,13 +155,13 @@ export function Mentor() {
         )}
       </div>
 
-      {showInput && !isCommitStep && input.kind === 'single' && (
+      {showInput && !isCommitStep && !isDeclarationStep && input.kind === 'single' && (
         <QuickReplyChips options={input.options} allowOther={input.allowOther} onSubmit={handleAnswer} />
       )}
-      {showInput && !isCommitStep && input.kind === 'multi' && (
+      {showInput && !isCommitStep && !isDeclarationStep && input.kind === 'multi' && (
         <QuickReplyChips options={input.options} multi allowOther={input.allowOther} onSubmit={handleAnswer} />
       )}
-      {showInput && !isCommitStep && input.kind === 'text' && (
+      {showInput && !isCommitStep && !isDeclarationStep && input.kind === 'text' && (
         <ChatComposer placeholder={input.placeholder} onSubmit={handleAnswer} />
       )}
     </div>

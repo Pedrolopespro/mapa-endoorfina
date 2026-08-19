@@ -47,15 +47,31 @@ export function rewardNameFor(emotion: string | null): string {
   return noun ? `Moeda ${noun}` : `Moeda de ${emotion}`
 }
 
-/** Declaração montada a partir das respostas do chat — mostrada depois no
- * card recolhível "Por que eu comecei" do dashboard. */
+/** Declaração de fé em si mesmo (Etapa 8) — montada a partir das
+ * respostas do chat, no mesmo espírito da declaração sugerida na seção
+ * "Etapa 8" da especificação: reconhecer o ponto de partida sem deixar
+ * que ele defina a pessoa, afirmar capacidade de mudar e reforçar o
+ * compromisso dos 45 dias. Fica editável antes de ser lida/gravada. */
 export function buildDeclaration(j: JourneyData): string {
-  const habito = (j.habit || 'essa mudança').toLowerCase()
-  const partes: string[] = [`Eu decidi ${habito}.`]
-  if (j.impact.length > 0) partes.push(`Isso afeta ${j.impact.join(', ').toLowerCase()}.`)
+  const habito = (j.habit || 'mudar esse hábito').toLowerCase()
+  const partes: string[] = [
+    'Eu reconheço como cheguei até aqui, mas essa situação não define quem eu sou.',
+    'Eu sou capaz de mudar.',
+    `Escolho ${habito} e cumprir o compromisso que assumi comigo.`,
+  ]
   if (j.goal) partes.push(`Meu objetivo é ${j.goal.toLowerCase()}.`)
-  if (j.concern) partes.push(`Vou lembrar disso quando a vontade de desistir aparecer: ${j.concern.toLowerCase()}.`)
+  partes.push('Durante os próximos 45 dias, seguirei um passo de cada vez, mesmo quando não for fácil.')
+  partes.push('Eu posso construir uma nova rotina e vou provar isso a mim mesmo começando hoje.')
   return partes.join(' ')
+}
+
+/** Versão curta da declaração — usada no card compacto do dashboard e no
+ * início da abertura diária, onde o texto completo ocuparia espaço
+ * demais (seção "Versão compacta no dashboard"). */
+export function declarationExcerpt(declaration: string | null): string {
+  if (!declaration) return ''
+  const frases = declaration.split(/(?<=\.)\s+/)
+  return frases.slice(0, 2).join(' ')
 }
 
 /** Ciclo 1 = dias 1-15, Ciclo 2 = dias 16-30, Ciclo 3 = dias 31-45. */

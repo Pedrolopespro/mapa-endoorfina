@@ -5,6 +5,7 @@
 
 import { useAppState } from '../state/AppStateContext'
 import { BottomNavigation } from '../components/dashboard/DashboardUI'
+import { CompactDeclarationCard } from '../components/dashboard/DeclarationRitual'
 import { cicloAtual, CICLO_LABEL } from '../logic/mentor'
 
 const MILESTONES = [
@@ -55,6 +56,8 @@ export function Jornada() {
           </div>
         ))}
       </div>
+
+      <CompactDeclarationCard journey={state.journey} />
 
       <BottomNavigation />
     </div>

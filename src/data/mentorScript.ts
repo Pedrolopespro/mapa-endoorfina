@@ -11,6 +11,7 @@ export type StepInput =
   | { kind: 'single'; options: string[]; allowOther?: boolean }
   | { kind: 'multi'; options: string[]; allowOther?: boolean; minSelected?: number }
   | { kind: 'text'; placeholder: string }
+  | { kind: 'declaration' }
   | { kind: 'commit' }
 
 export interface MentorStep {
@@ -137,12 +138,22 @@ export const MENTOR_STEPS: MentorStep[] = [
     apply: (_j, v) => ({ emotion: v as string, rewardName: rewardNameFor(v as string) }),
   },
   {
-    id: 'commit',
+    id: 'declaration',
     etapa: 7,
+    lines: () => [
+      'Antes de começar, quero transformar tudo o que você declarou em palavras que possam acompanhar sua jornada.',
+      'Esta será a sua declaração de fé em você mesmo.',
+    ],
+    input: { kind: 'declaration' },
+    apply: () => ({}),
+  },
+  {
+    id: 'commit',
+    etapa: 8,
     lines: () => ['Perfeito. Aqui está o seu compromisso:'],
     input: { kind: 'commit' },
     apply: () => ({}),
   },
 ]
 
-export const TOTAL_ETAPAS = 7
+export const TOTAL_ETAPAS = 8
