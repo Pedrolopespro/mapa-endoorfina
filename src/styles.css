@@ -510,3 +510,238 @@ body {
   justify-content: center;
   margin-bottom: 8px;
 }
+
+/* Texto de apoio (explicação curta no momento do preenchimento) */
+.support-text {
+  font-size: 12.5px;
+  color: #1a73a8;
+  background: #eaf3fb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.free-text-large {
+  font-size: 15px;
+}
+
+/* Aviso de segurança */
+.safety-banner {
+  background: #fff4e5;
+  border: 1px solid #f0c986;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: #6b4a12;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* Botão de segurar pra confirmar (declaração) */
+.hold-button {
+  position: relative;
+  width: 100%;
+  min-height: 54px;
+  border-radius: 10px;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  margin-top: 8px;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.hold-button-fill {
+  position: absolute;
+  inset: 0;
+  background: #cfe8e6;
+  width: 0%;
+  transition: width 0s;
+}
+
+.hold-button-active .hold-button-fill {
+  width: 100%;
+  transition: width 2s linear;
+}
+
+.hold-button-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 54px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #1a1a1a;
+}
+
+.declaration-text {
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Ciclo do hábito — resumo em linha */
+.cycle-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.cycle-summary-arrow {
+  color: #999;
+}
+
+/* Cartão de compromisso (Tela 9) */
+.commitment-card {
+  background: #f4f4f4;
+  border-radius: 10px;
+  padding: 6px 16px;
+  margin-bottom: 8px;
+}
+
+.commitment-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e2e2;
+  font-size: 14px;
+}
+
+.commitment-row:last-child {
+  border-bottom: none;
+}
+
+.commitment-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #888;
+}
+
+/* Tela Hoje */
+.today-message {
+  margin-bottom: 14px;
+}
+
+.today-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #bbb;
+  margin-bottom: 14px;
+}
+
+.prep-card {
+  background: #f4f4f4;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.prep-card-action {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.return-banner {
+  background: #eaf3fb;
+  border: 1px solid #b8d9f2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+}
+
+.return-banner .actions {
+  margin-top: 10px;
+  gap: 6px;
+}
+
+/* Jornada — ciclos e marcos */
+.ciclos-row {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.ciclo-chip {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  color: #999;
+}
+
+.ciclo-chip-num {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ciclo-chip-feito {
+  border-color: #1a1a1a;
+  color: #555;
+}
+
+.ciclo-chip-atual {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
+.journey-compact-label-solo {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 14px;
+}
+
+.milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.milestone {
+  font-size: 11.5px;
+  color: #aaa;
+  border: 1px solid #e2e2e2;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.milestone-achieved {
+  color: #1a1a1a;
+  border-color: #1a1a1a;
+  font-weight: 600;
+}
+
+.reflection-block {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.reflection-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.reflection-item {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}

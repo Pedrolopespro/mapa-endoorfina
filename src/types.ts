@@ -1,51 +1,92 @@
-// Tipos centrais do protótipo. Mantidos simples de propósito — o objetivo
-// aqui é validar a LÓGICA e o FLUXO, não modelar um backend real.
+// Modelo de dados do protótipo — baseado na seção 13 (Modelo de dados
+// conceitual) de endoorfina-45-especificacao-ux.md. Mantido como um único
+// AppState "achatado" (não normalizado em entidades separadas) de
+// propósito: é mais rápido de evoluir num protótipo de lógica/UX do que
+// uma modelagem relacional completa. Os nomes dos campos seguem a
+// especificação para facilitar a leitura cruzada com o documento.
 
-export type CheckInStatus = 'sim' | 'parcial' | 'nao'
+export type CategoriaObjetivo = 'criar' | 'reduzir'
 
-export interface HabitLoop {
-  deixa: string
+export type CheckInResultado = 'cumpri' | 'parcial' | 'nao' | 'sem_registro'
+
+export type ObstaculoTipo =
+  | 'esqueci'
+  | 'faltou_tempo'
+  | 'gatilho_forte'
+  | 'plano_dificil'
+  | 'ambiente_atrapalhou'
+  | 'imprevisto'
+  | 'outro'
+
+export interface ReflexaoInicial {
+  situacao: string // obrigatória
+  impacto: string // pulável
+  causaPercebida: string // pulável
+  riscoNaoMudar: string // pulável
+}
+
+export interface CicloHabito {
+  gatilho: string
   rotinaAtual: string
-  novaRotina: string
-  recompensa: string
+  recompensaAtual: string
 }
 
-export interface MapaFields {
-  erros: string
-  fe: string
-  objetivo: string
-  planoAcao: string
+export interface NovaRotina {
+  quando: string // = gatilho, repetido aqui pra a Tela 7 poder editar isolado
+  euVou: string
+  durante: string
+  paraSentir: string
 }
 
-export interface DayRecord {
-  day: number // 1-45 (dia corrido da jornada)
-  status: CheckInStatus
+export interface Preparacao {
+  acao: string
+  status: 'pendente' | 'feito' | 'lembrar_depois'
+  lembreteHorario: string | null
+  notificacoesAtivas: boolean
+}
+
+export interface CheckInRecord {
+  dia: number
+  resultado: CheckInResultado
+  obstaculo?: ObstaculoTipo
+  observacao?: string
 }
 
 export interface AppState {
-  // Onboarding
-  habit: string | null
+  // Tela 1 — Crie sua mudança
+  objetivo: string | null
+  categoria: CategoriaObjetivo
+  sensivel: boolean
+  avisoSegurancaVisto: boolean
 
-  // Configuração do loop (confirmada)
-  loop: HabitLoop | null
+  // Tela 2 — Reconheça sua situação
+  reflexao: ReflexaoInicial
 
-  // Menu à parte — Mapa de Mudança de Hábitos
-  mapa: MapaFields
+  // Tela 3 — Defina o que você quer
+  metaFinal: string
+  motivoMeta: string
 
-  // Jornada
-  currentDay: number // 1-45
-  etapaAtual: number // 1, 2 ou 3
-  dayInEtapa: number // 0-15, progresso dentro da etapa atual
-  checkins: DayRecord[]
-  streak: number
+  // Tela 4 — Declaração de compromisso
+  declaracaoTexto: string
+  declaracaoConfirmada: boolean
+
+  // Tela 5 — Ponto de partida
+  pontoPartidaRespostas: Record<string, string>
+  pontoPartidaResumo: string
+
+  // Tela 6 — Descubra seu ciclo atual
+  ciclo: CicloHabito | null
+
+  // Tela 7 — Construa a nova rotina
+  novaRotina: NovaRotina | null
+
+  // Tela 8 — Prepare o ambiente
+  preparacao: Preparacao | null
+
+  // Jornada (pós-onboarding)
+  journeyStarted: boolean
+  diaAtual: number // 1-45
+  checkins: CheckInRecord[]
   todayChecked: boolean
-
-  // Gamificação / moeda
-  coins: number
-  consecutiveRelapses: number
-  badges: number[] // contém 1, 2 e/ou 3 (etapas concluídas) e 45 (jornada completa)
-
-  // true depois que o bônus de boas-vindas (tela "Primeira conquista") já
-  // foi aplicado — evita dar o bônus de novo se o usuário navegar pra trás.
-  welcomeBonusGiven: boolean
+  journeyComplete: boolean
 }

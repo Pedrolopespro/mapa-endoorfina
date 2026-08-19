@@ -1,76 +1,65 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
-import { Intro } from './screens/Intro'
-import { HabitPicker } from './screens/HabitPicker'
-import { LoopSetup } from './screens/LoopSetup'
-import { FirstWin } from './screens/FirstWin'
-import { Home } from './screens/Home'
-import { Jornada } from './screens/Jornada'
+import { Welcome } from './screens/Welcome'
+import { CreateChange } from './screens/CreateChange'
+import { SafetyWarning } from './screens/SafetyWarning'
+import { Recognize } from './screens/Recognize'
+import { DefineGoal } from './screens/DefineGoal'
+import { Declaration } from './screens/Declaration'
+import { StartingPoint } from './screens/StartingPoint'
+import { DiscoverCycle } from './screens/DiscoverCycle'
+import { BuildNewRoutine } from './screens/BuildNewRoutine'
+import { PrepareEnvironment } from './screens/PrepareEnvironment'
+import { FirstCommitment } from './screens/FirstCommitment'
+import { Today } from './screens/Today'
 import { CheckIn } from './screens/CheckIn'
-import { MapaHabitos } from './screens/MapaHabitos'
-import { Celebration } from './screens/Celebration'
+import { Jornada } from './screens/Jornada'
 
-// Guarda simples: só deixa entrar nas telas de uso diário depois que o
-// loop do hábito foi confirmado. Suficiente para um protótipo de fluxo —
-// não é autenticação nem persistência real.
-function RequireLoop({ children }: { children: JSX.Element }) {
+// Guarda simples: as telas de uso diário só abrem depois que o onboarding
+// (Telas 0-9) confirma o primeiro compromisso. Suficiente pra um protótipo
+// de fluxo — não é autenticação nem persistência real entre sessões.
+function RequireJourney({ children }: { children: JSX.Element }) {
   const { state } = useAppState()
-  if (!state.loop) return <Navigate to="/" replace />
+  if (!state.journeyStarted) return <Navigate to="/" replace />
   return children
 }
 
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Intro />} />
-      <Route path="/onboarding" element={<HabitPicker />} />
-      <Route path="/loop" element={<LoopSetup />} />
+      <Route path="/" element={<Welcome />} />
+      <Route path="/mudanca" element={<CreateChange />} />
+      <Route path="/aviso" element={<SafetyWarning />} />
+      <Route path="/reconhecer" element={<Recognize />} />
+      <Route path="/objetivo" element={<DefineGoal />} />
+      <Route path="/declaracao" element={<Declaration />} />
+      <Route path="/ponto-de-partida" element={<StartingPoint />} />
+      <Route path="/ciclo" element={<DiscoverCycle />} />
+      <Route path="/nova-rotina" element={<BuildNewRoutine />} />
+      <Route path="/preparar" element={<PrepareEnvironment />} />
+      <Route path="/compromisso" element={<FirstCommitment />} />
       <Route
-        path="/conquista"
+        path="/hoje"
         element={
-          <RequireLoop>
-            <FirstWin />
-          </RequireLoop>
-        }
-      />
-      <Route
-        path="/home"
-        element={
-          <RequireLoop>
-            <Home />
-          </RequireLoop>
-        }
-      />
-      <Route
-        path="/jornada"
-        element={
-          <RequireLoop>
-            <Jornada />
-          </RequireLoop>
+          <RequireJourney>
+            <Today />
+          </RequireJourney>
         }
       />
       <Route
         path="/checkin"
         element={
-          <RequireLoop>
+          <RequireJourney>
             <CheckIn />
-          </RequireLoop>
+          </RequireJourney>
         }
       />
       <Route
-        path="/mapa"
+        path="/jornada"
         element={
-          <RequireLoop>
-            <MapaHabitos />
-          </RequireLoop>
-        }
-      />
-      <Route
-        path="/celebration"
-        element={
-          <RequireLoop>
-            <Celebration />
-          </RequireLoop>
+          <RequireJourney>
+            <Jornada />
+          </RequireJourney>
         }
       />
     </Routes>
