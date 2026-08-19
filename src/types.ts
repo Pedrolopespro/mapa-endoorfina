@@ -44,4 +44,8 @@ export interface AppState {
   coins: number
   consecutiveRelapses: number
   badges: number[] // contém 1, 2 e/ou 3 (etapas concluídas) e 45 (jornada completa)
+
+  // true depois que o bônus de boas-vindas (tela "Primeira conquista") já
+  // foi aplicado — evita dar o bônus de novo se o usuário navegar pra trás.
+  welcomeBonusGiven: boolean
 }

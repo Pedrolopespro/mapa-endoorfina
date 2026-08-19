@@ -2,13 +2,8 @@
 // cognitiva": reconhecer uma opção é mais fácil do que criar uma resposta do
 // zero. O usuário sempre pode tocar em "Outro" e escrever livremente.
 
-export const HABITO_CHIPS = [
-  'Ficar no sofá quando chego cansado(a)',
-  'Comer fora de hora por ansiedade',
-  'Pular o treino que planejei',
-  'Dormir tarde demais',
-  'Ficar preso(a) no celular',
-]
+// HABITO_CHIPS foi substituído pelos templates em data/habitTemplates.ts —
+// ver auditoria de UX (fluxo rápido com smart defaults).
 
 export const DEIXA_CHIPS = [
   'Cheguei estressado(a) do trabalho',

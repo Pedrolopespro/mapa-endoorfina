@@ -6,6 +6,12 @@
   box-sizing: border-box;
 }
 
+button,
+textarea,
+input {
+  font-family: inherit;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -366,5 +372,141 @@ body {
 .test-tools-title {
   font-size: 11px;
   color: #999;
+  margin-bottom: 8px;
+}
+
+/* Intro (regras do jogo) */
+.intro-skip {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 0;
+  display: inline-block;
+}
+
+/* Template picker */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.template-card {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.template-card-habit {
+  font-size: 13px;
+  color: #777;
+  text-decoration: line-through;
+  text-decoration-color: #ccc;
+}
+
+.template-card-arrow {
+  font-size: 10.5px;
+  color: #999;
+  margin: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.template-card-routine {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* Home — hero card */
+.hero-card {
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 12px;
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+
+.hero-card-done {
+  text-align: center;
+}
+
+.hero-card-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #bbb;
+  margin-bottom: 6px;
+}
+
+.hero-card-action {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.hero-card .btn-primary {
+  background: #fff;
+  color: #1a1a1a;
+  width: 100%;
+}
+
+.hero-card .btn-secondary {
+  width: 100%;
+  background: #333;
+  color: #ccc;
+}
+
+.stat-row-small {
+  margin-bottom: 14px;
+}
+
+.stat-row-small .stat {
+  background: transparent;
+  padding: 4px;
+  text-align: left;
+}
+
+.stat-row-small .stat-value {
+  font-size: 17px;
+}
+
+/* Home — jornada compacta */
+.journey-compact-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.journey-compact-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.home-links {
+  display: flex;
+  justify-content: center;
   margin-bottom: 8px;
 }

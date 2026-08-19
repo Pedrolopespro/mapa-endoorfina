@@ -1,15 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 import { useAppState } from '../state/AppStateContext'
+import { ChipSelector } from '../components/ChipSelector'
+import { ROTINA_ATUAL_CHIPS } from '../data/chips'
 
 /**
  * Menu à parte — os elementos reflexivos do "Mapa de Mudança de Hábitos"
- * original. Ficam aqui, fora do fluxo principal, para não bloquear o
- * onboarding nem o uso diário. Texto sempre livre — não faz sentido
- * transformar isso em chips.
+ * original, MAIS o campo "Rotina atual", que saiu do fluxo obrigatório de
+ * configuração (ver auditoria de UX). Tudo aqui é opcional e não bloqueia
+ * o uso diário do app.
  */
 export function MapaHabitos() {
   const { state, patch } = useAppState()
   const navigate = useNavigate()
+
+  if (!state.loop) return null
 
   return (
     <div className="screen">
@@ -20,14 +24,18 @@ export function MapaHabitos() {
         quiser — nada disso trava o seu uso diário do app.
       </p>
 
-      {state.loop && (
-        <div className="summary-card">
-          Quando <strong>{state.loop.deixa}</strong>, em vez de{' '}
-          <strong>{state.loop.rotinaAtual}</strong>, eu vou{' '}
-          <strong>{state.loop.novaRotina}</strong>, para sentir{' '}
-          <strong>{state.loop.recompensa}</strong>.
-        </div>
-      )}
+      <div className="summary-card">
+        Quando <strong>{state.loop.deixa}</strong>, você vai{' '}
+        <strong>{state.loop.novaRotina}</strong>, para sentir{' '}
+        <strong>{state.loop.recompensa}</strong>.
+      </div>
+
+      <ChipSelector
+        label="O que você faz hoje, no lugar da nova rotina?"
+        options={ROTINA_ATUAL_CHIPS}
+        value={state.loop.rotinaAtual}
+        onChange={(v) => patch({ loop: { ...state.loop!, rotinaAtual: v } })}
+      />
 
       <label className="field">
         <div className="field-label">Reconheça seus erros</div>

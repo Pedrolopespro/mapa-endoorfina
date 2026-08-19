@@ -36,12 +36,16 @@ export function CheckIn() {
     }
     if (flags.stageResetByRelapse) {
       setFeedback(
-        'Notamos 3 recaídas seguidas. Sem culpa — isso acontece. Sua etapa atual foi reiniciada, mas seu progresso e suas coins de antes continuam valendo. Que tal revisar seu loop no Mapa de Mudança de Hábitos?'
+        'Sem culpa — isso acontece. Vamos recomeçar essa etapa: suas coins e medalhas de antes continuam com você. Se quiser, dá pra revisar seu loop no Mapa de Mudança de Hábitos.'
       )
       return
     }
     if (flags.stageCompleted) {
       setFeedback(`Você concluiu a Etapa ${flags.stageCompleted}! +100 Endoorfina Coins.`)
+      return
+    }
+    if (flags.bonusCoins > 0) {
+      setFeedback(`Bônus surpresa: +${flags.bonusCoins} Endoorfina Coins!`)
       return
     }
     if (status === 'nao') {

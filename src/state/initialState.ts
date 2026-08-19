@@ -13,4 +13,5 @@ export const initialState: AppState = {
   coins: 0,
   consecutiveRelapses: 0,
   badges: [],
+  welcomeBonusGiven: false,
 }

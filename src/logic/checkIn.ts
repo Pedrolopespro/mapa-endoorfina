@@ -3,6 +3,16 @@ import type { AppState, CheckInStatus } from '../types'
 const DIAS_POR_ETAPA = 15
 const JORNADA_TOTAL = 45
 
+/** Bônus dado na tela de "Primeira conquista", logo após confirmar o loop —
+ * garante uma sensação de ganho em menos de 1 minuto de uso. */
+export const WELCOME_BONUS_COINS = 20
+
+/** Recompensa variável: numa fração dos check-ins "sim", o app dá um bônus
+ * extra e imprevisível. É o mesmo princípio por trás de apps que viram
+ * hábito (Duolingo etc.) — reforça o retorno diário sem virar rotina óbvia. */
+const BONUS_CHANCE = 0.2
+const BONUS_COINS = 15
+
 export interface CheckInResult {
   patch: Partial<AppState>
   flags: {
@@ -12,6 +22,8 @@ export interface CheckInResult {
     journeyComplete: boolean
     /** true se essa ação disparou a regra das 3 recaídas seguidas */
     stageResetByRelapse: boolean
+    /** coins extras de recompensa variável, 0 se não houve bônus */
+    bonusCoins: number
   }
 }
 
@@ -26,12 +38,17 @@ export function computeCheckIn(state: AppState, status: CheckInStatus): CheckInR
 
   let stageCompleted: number | null = null
   let stageResetByRelapse = false
+  let bonusCoins = 0
 
   if (status === 'sim') {
     coins += 10
     streak += 1
     consecutiveRelapses = 0
     dayInEtapa += 1
+    if (Math.random() < BONUS_CHANCE) {
+      bonusCoins = BONUS_COINS
+      coins += bonusCoins
+    }
   } else if (status === 'parcial') {
     coins += 5
     // Parcial não conta como recaída, mas também não constrói streak —
@@ -46,8 +63,11 @@ export function computeCheckIn(state: AppState, status: CheckInStatus): CheckInR
 
     if (consecutiveRelapses >= 3) {
       // Regra do mapa original: 3 recaídas seguidas = volta ao hábito
-      // antigo. Aqui isso significa reiniciar o CONTADOR da etapa atual —
-      // não a jornada inteira, e não perde os coins já ganhos.
+      // antigo. Na prática isso reinicia o CONTADOR de dias da etapa
+      // atual — não a jornada inteira, e os coins e medalhas já
+      // conquistados nunca são perdidos. Tratamos isso como um
+      // "recomeço", não uma punição — é assim que a tela de check-in
+      // deve comunicar (ver CheckIn.tsx).
       dayInEtapa = 0
       consecutiveRelapses = 0
       stageResetByRelapse = true
@@ -87,7 +107,7 @@ export function computeCheckIn(state: AppState, status: CheckInStatus): CheckInR
       checkins,
       todayChecked: true,
     },
-    flags: { stageCompleted, journeyComplete, stageResetByRelapse },
+    flags: { stageCompleted, journeyComplete, stageResetByRelapse, bonusCoins },
   }
 }
 

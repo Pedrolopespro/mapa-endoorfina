@@ -15,14 +15,19 @@ Abre em `http://localhost:5173`.
 
 ## O que está implementado
 
-- **Onboarding** — escolha do hábito a mudar, por chips (com opção "Outro" para texto livre).
-- **Configuração do loop** — Deixa → Rotina Atual → Nova Rotina → Recompensa, uma pergunta por tela, chips + texto livre, com resumo final antes de confirmar.
-- **Home** — jornada visual do dia 1 ao dia 45 (3 etapas de 15 dias), streak, saldo de Endoorfina Coins.
-- **Check-in diário** — Sim / Parcial / Não, com a regra: 3 recaídas seguidas reiniciam a etapa atual (não a jornada inteira).
-- **Mapa de Mudança de Hábitos** — menu à parte, com os campos reflexivos (reconheça seus erros, declaração de fé, objetivo, plano de ação), acessível a qualquer momento, sem bloquear o uso diário.
+- **Intro (regras do jogo)** — 3 cartões puláveis explicando os 45 dias, as 3 etapas, medalhas e coins, antes de pedir qualquer decisão.
+- **Escolha rápida de hábito** — templates prontos (hábito + nova rotina + deixa + recompensa já preenchidos). Sem perguntar "rotina atual" de cara. Quem quiser, pode "montar do zero" pelo fluxo completo em `/loop`.
+- **Primeira conquista** — logo depois de confirmar o loop, uma tela de "hábito criado" com bônus de boas-vindas em coins. Tempo até a primeira sensação de ganho: menos de 1 minuto.
+- **Home** — uma ação dominante (o check-in de hoje), com streak, coins e jornada reduzidos a informação secundária. A jornada completa das 3 etapas vive em `/jornada`, não compete mais com a ação do dia.
+- **Check-in diário** — Sim / Parcial / Não. 3 recaídas seguidas reiniciam a etapa atual (não a jornada), mas a mensagem foi suavizada para "recomeçar" em vez de "reiniciar" — coins e medalhas nunca são perdidos. Há também uma chance de bônus surpresa (recompensa variável) em check-ins "sim".
+- **Mapa de Mudança de Hábitos** — menu à parte, com "rotina atual" (agora aqui, não mais obrigatória no início) e os campos reflexivos do método original (reconheça seus erros, declaração de fé, objetivo, plano de ação), acessível a qualquer momento, sem bloquear o uso diário.
 - **Celebração do dia 45** — medalha final, saldo total de coins e um teaser (ainda sem catálogo real) do próximo produto do Mundo Endoorfina — a ideia de "produto de entrada" para receita recorrente.
 
 Um bloco de **"ferramentas de teste"** na Home permite avançar o dia manualmente — só existe para dar pra testar os 45 dias sem esperar 45 dias reais. Não faz parte do produto final.
+
+### Por que essas mudanças (auditoria de UX)
+
+O fluxo original pedia 6 decisões (hábito, deixa, rotina atual, nova rotina, recompensa, resumo) antes de qualquer sensação de conquista — alta carga cognitiva bem no momento em que o usuário ainda não confia no app. A versão atual corta isso para 1-2 telas no caminho rápido, empurra "rotina atual" (pergunta diagnóstica, não uma ação) para o menu opcional, explica as regras do jogo antes de pedir qualquer coisa, e dá a primeira recompensa em menos de um minuto.
 
 ## Regras de negócio implementadas (`src/logic/checkIn.ts`)
 

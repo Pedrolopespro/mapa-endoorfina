@@ -3,23 +3,20 @@ import { useNavigate } from 'react-router-dom'
 import { useAppState } from '../state/AppStateContext'
 import { ChipSelector } from '../components/ChipSelector'
 import { StepDots } from '../components/StepDots'
-import {
-  DEIXA_CHIPS,
-  ROTINA_ATUAL_CHIPS,
-  NOVA_ROTINA_CHIPS,
-  RECOMPENSA_CHIPS,
-} from '../data/chips'
+import { DEIXA_CHIPS, NOVA_ROTINA_CHIPS, RECOMPENSA_CHIPS } from '../data/chips'
 import type { HabitLoop } from '../types'
 
-const STEPS = ['deixa', 'rotinaAtual', 'novaRotina', 'recompensa', 'resumo'] as const
+// "Rotina atual" saiu daqui de propósito (ver auditoria de UX): é uma
+// pergunta reflexiva, não uma decisão necessária pra começar. Quem quiser
+// registrar isso, encontra o campo no Mapa de Mudança de Hábitos.
+const STEPS = ['deixa', 'novaRotina', 'recompensa', 'resumo'] as const
 
 export function LoopSetup() {
   const { patch } = useAppState()
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
-  const [draft, setDraft] = useState<HabitLoop>({
+  const [draft, setDraft] = useState<Omit<HabitLoop, 'rotinaAtual'>>({
     deixa: '',
-    rotinaAtual: '',
     novaRotina: '',
     recompensa: '',
   })
@@ -28,20 +25,14 @@ export function LoopSetup() {
   const isLast = stepKey === 'resumo'
 
   const canContinue =
-    isLast || (draft[stepKey as keyof HabitLoop] ?? '').trim().length > 0
+    isLast || (draft[stepKey as keyof typeof draft] ?? '').trim().length > 0
 
-  const stepConfig: Record<string, { title: string; question: string; options: string[]; field: keyof HabitLoop }> = {
+  const stepConfig: Record<string, { title: string; question: string; options: string[]; field: keyof typeof draft }> = {
     deixa: {
       title: 'Deixa',
       question: 'O que costuma disparar o comportamento?',
       options: DEIXA_CHIPS,
       field: 'deixa',
-    },
-    rotinaAtual: {
-      title: 'Rotina atual',
-      question: 'O que você faz hoje quando esse gatilho aparece?',
-      options: ROTINA_ATUAL_CHIPS,
-      field: 'rotinaAtual',
     },
     novaRotina: {
       title: 'Nova rotina',
@@ -59,8 +50,8 @@ export function LoopSetup() {
 
   function goNext() {
     if (isLast) {
-      patch({ loop: draft })
-      navigate('/home')
+      patch({ loop: { ...draft, rotinaAtual: '' } })
+      navigate('/conquista')
       return
     }
     setStep((s) => Math.min(s + 1, STEPS.length - 1))
@@ -68,7 +59,7 @@ export function LoopSetup() {
 
   function goBack() {
     if (step === 0) {
-      navigate('/')
+      navigate('/onboarding')
       return
     }
     setStep((s) => Math.max(s - 1, 0))
@@ -96,13 +87,12 @@ export function LoopSetup() {
           <div className="kicker">Resumo</div>
           <h1>Confirma o seu loop?</h1>
           <div className="summary-card">
-            Quando <strong>{draft.deixa || '—'}</strong>, em vez de{' '}
-            <strong>{draft.rotinaAtual || '—'}</strong>, eu vou{' '}
+            Quando <strong>{draft.deixa || '—'}</strong>, você vai{' '}
             <strong>{draft.novaRotina || '—'}</strong>, para sentir{' '}
             <strong>{draft.recompensa || '—'}</strong>.
           </div>
           <p className="hint">
-            Você pode revisar isso quando quiser no Mapa de Mudança de Hábitos.
+            "Rotina atual" fica pra depois, no Mapa de Mudança de Hábitos.
           </p>
         </>
       )}
