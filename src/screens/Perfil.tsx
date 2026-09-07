@@ -4,15 +4,24 @@
 import { useNavigate } from 'react-router-dom'
 import { useAppState } from '../state/AppStateContext'
 import { BottomNavigation } from '../components/dashboard/DashboardUI'
+import { resetIntroSeen } from '../lib/introPreference'
 
 export function Perfil() {
   const { state, patch, reset } = useAppState()
   const navigate = useNavigate()
   const j = state.journey
 
+  // Reinicia tudo: jornada, dashboard, moedas, check-ins — diferente do
+  // "Recomeçar" que agora existe dentro do próprio chat (esse só apaga as
+  // respostas da conversa em andamento, sem afetar um dia já confirmado).
   function handleReset() {
     reset()
     navigate('/mentor')
+  }
+
+  function handleShowIntroAgain() {
+    resetIntroSeen()
+    navigate('/apresentacao')
   }
 
   // Controle de demonstração (seção "Regras do mockup"): avança o dia
@@ -52,8 +61,11 @@ export function Perfil() {
         <button type="button" className="btn btn-ghost" onClick={handleSimulateNewDay} disabled={state.currentDay >= state.totalDays}>
           Simular novo dia (mostra o ritual da declaração de novo)
         </button>
+        <button type="button" className="btn btn-ghost" onClick={handleShowIntroAgain}>
+          Ver apresentação de novo
+        </button>
         <button type="button" className="btn btn-ghost" onClick={handleReset}>
-          Reiniciar jornada (recomeça o chat com o Mentor)
+          Reiniciar tudo (jornada, dashboard e moedas)
         </button>
       </div>
 

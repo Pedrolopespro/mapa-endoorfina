@@ -4,23 +4,56 @@
 
 import { useState } from 'react'
 
-export function MentorHeader({ etapaAtual, totalEtapas }: { etapaAtual: number; totalEtapas: number }) {
+export function MentorHeader({
+  etapaAtual,
+  totalEtapas,
+  canGoBack,
+  onBack,
+  onRestart,
+}: {
+  etapaAtual: number
+  totalEtapas: number
+  canGoBack: boolean
+  onBack: () => void
+  onRestart: () => void
+}) {
   return (
     <div className="mentor-header">
+      <button
+        type="button"
+        className="mentor-header-icon-btn"
+        onClick={onBack}
+        disabled={!canGoBack}
+        aria-label="Voltar para a pergunta anterior"
+      >
+        ←
+      </button>
+
       <div className="mentor-avatar">M</div>
       <div className="mentor-header-text">
         <div className="mentor-header-name">Mentor</div>
         <div className="mentor-header-status">Etapa {etapaAtual} de {totalEtapas}</div>
       </div>
+
+      <button
+        type="button"
+        className="mentor-header-icon-btn"
+        onClick={onRestart}
+        aria-label="Recomeçar a conversa"
+      >
+        ↺
+      </button>
     </div>
   )
 }
 
-export function ConversationProgress({ etapaAtual, totalEtapas }: { etapaAtual: number; totalEtapas: number }) {
+/** Barra de progresso "de story" — um traço fino por pergunta, não por
+ * etapa (o número de etapas continua visível como texto no MentorHeader). */
+export function StoryProgress({ current, total }: { current: number; total: number }) {
   return (
     <div className="conversation-progress">
-      {Array.from({ length: totalEtapas }, (_, i) => i + 1).map((n) => (
-        <div key={n} className={`progress-segment ${n <= etapaAtual ? 'progress-segment-done' : ''}`} />
+      {Array.from({ length: total }, (_, i) => i + 1).map((n) => (
+        <div key={n} className={`progress-segment ${n <= current ? 'progress-segment-done' : ''}`} />
       ))}
     </div>
   )

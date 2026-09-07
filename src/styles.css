@@ -81,13 +81,13 @@ body {
   font-size: 12.5px;
 }
 
-/* ---------- Mentor (chat) ---------- */
+/* ---------- Mentor (story) ---------- */
 
-.mentor-screen {
+.story-screen {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 16px 16px 12px;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
 }
 
 .mentor-header {
@@ -95,6 +95,31 @@ body {
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.mentor-header-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mentor-header-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mentor-header-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .mentor-avatar {
@@ -108,6 +133,7 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 15px;
+  flex-shrink: 0;
 }
 
 .mentor-header-name {
@@ -123,7 +149,7 @@ body {
 .conversation-progress {
   display: flex;
   gap: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .progress-segment {
@@ -137,13 +163,37 @@ body {
   background: var(--green);
 }
 
-.mentor-chat {
+/* Uma pergunta por tela, centralizada verticalmente no espaço disponível
+   — em telas pequenas ou com a barra de endereço ocupando espaço, o
+   conteúdo continua rolável em vez de cortado. */
+.story-content {
   flex: 1;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 12px;
+  justify-content: center;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 8px 0 12px;
+  animation: story-in 0.25s ease both;
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-question {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  padding: 0 4px;
 }
 
 .bubble-row {
@@ -225,15 +275,21 @@ body {
   }
 }
 
-/* Chips de resposta rápida */
+/* Chips de resposta rápida — centralizados e com alvo de toque
+   confortável, pensando em telas pequenas e uso com uma mão só. */
 .quick-replies {
   padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  max-width: 420px;
 }
 
 .chip {
@@ -241,10 +297,11 @@ body {
   background: var(--surface);
   color: var(--text-primary);
   border-radius: 999px;
-  padding: 10px 14px;
-  font-size: 13.5px;
+  padding: 12px 18px;
+  font-size: 14px;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
+  text-align: center;
 }
 
 .chip-outline {
@@ -263,6 +320,8 @@ body {
   display: flex;
   gap: 8px;
   margin-top: 10px;
+  width: 100%;
+  max-width: 420px;
 }
 
 .other-input {
@@ -277,6 +336,7 @@ body {
 
 .quick-replies-confirm {
   width: 100%;
+  max-width: 420px;
   margin-top: 10px;
 }
 
@@ -586,6 +646,126 @@ body {
   color: var(--text-primary);
   line-height: 1.5;
   margin-bottom: 10px;
+}
+
+/* ---------- Apresentação (tela de boas-vindas) ---------- */
+
+.apresentacao-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.apresentacao-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.video-placeholder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.video-placeholder-play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #0c1409;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.video-placeholder-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  padding: 0 24px;
+}
+
+.video-placeholder-hint {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.apresentacao-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+.apresentacao-lead {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.apresentacao-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apresentacao-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.apresentacao-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apresentacao-step-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.apresentacao-step-text {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.apresentacao-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
 }
 
 .hold-confirm {
