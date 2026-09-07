@@ -13,9 +13,10 @@ import {
 } from '../components/dashboard/DashboardUI'
 import { DailyCheckinSheet } from '../components/dashboard/DailyCheckinSheet'
 import { CompactDeclarationCard, DailyDeclarationModal } from '../components/dashboard/DeclarationRitual'
+import { VideoPlaceholder } from '../components/shared/VideoPlaceholder'
 import type { CheckInResultado } from '../types'
 
-// Recompensa variável (seção 10): entre 5 e 15 moedas por check-in,
+// Recompensa variável (seção 10): entre 5 e 15 Endoorfinas por check-in,
 // sempre um pouco mais quando o dia é 100% cumprido — reforço não
 // previsível, mas nunca vazio, mesmo em "parcial" ou "não consegui".
 function coinsFor(resultado: CheckInResultado): number {
@@ -49,6 +50,10 @@ export function Dashboard() {
       )}
 
       <DashboardHeader name={j.name} coins={state.coins} />
+
+      <div className="dashboard-founder-card">
+        <VideoPlaceholder label="Mensagem do fundador" compact />
+      </div>
 
       <JourneyProgressCard currentDay={state.currentDay} totalDays={state.totalDays} />
 

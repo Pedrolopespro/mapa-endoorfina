@@ -13,7 +13,7 @@ export function DashboardHeader({ name, coins }: { name: string; coins: number }
         <div className="dashboard-greeting">{saudacao()}, {name}</div>
         <div className="dashboard-subgreeting">Dia a dia constrói a mudança.</div>
       </div>
-      <div className="coin-badge" title="Endoorfina Coins">
+      <div className="coin-badge" title="Endoorfinas">
         <span className="coin-badge-icon">●</span>
         {coins}
       </div>
@@ -76,8 +76,8 @@ export function RewardCoinCard({ coins, rewardName }: { coins: number; rewardNam
     <div className="reward-coin-card">
       <div className="reward-coin-icon">●</div>
       <div>
-        <div className="reward-coin-title">{coins} {rewardName ?? 'Moedas'}</div>
-        <div className="reward-coin-sub">Suas moedas abrem o Mundo Endoorfina quando os 45 dias terminam.</div>
+        <div className="reward-coin-title">{coins} {rewardName ?? 'Endoorfinas'}</div>
+        <div className="reward-coin-sub">Suas Endoorfinas abrem o Mundo Endoorfina quando os 45 dias terminam.</div>
       </div>
     </div>
   )

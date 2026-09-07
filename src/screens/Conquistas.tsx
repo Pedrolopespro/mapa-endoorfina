@@ -1,4 +1,4 @@
-// Aba "Conquistas" — vitrine de moedas e um teaser do Mundo Endoorfina.
+// Aba "Conquistas" — vitrine de Endoorfinas e um teaser do Mundo Endoorfina.
 // Propositalmente simples: o objetivo aqui é gerar antecipação para o
 // upsell, não construir a loja/comunidade em si (ver avaliação de
 // viabilidade feita antes desta etapa).
@@ -12,14 +12,14 @@ export function Conquistas() {
   return (
     <div className="dashboard-screen">
       <div className="jornada-title">Conquistas</div>
-      <div className="jornada-subtitle">{state.coins} {state.journey.rewardName ?? 'Moedas'} acumuladas</div>
+      <div className="jornada-subtitle">{state.coins} {state.journey.rewardName ?? 'Endoorfinas'} acumuladas</div>
 
       <div className="reward-coin-card">
         <div className="reward-coin-icon">●</div>
         <div>
-          <div className="reward-coin-title">{state.coins} moedas</div>
+          <div className="reward-coin-title">{state.coins} Endoorfinas</div>
           <div className="reward-coin-sub">
-            Guarde suas moedas. Quando os 45 dias terminarem, elas abrem sua entrada no Mundo Endoorfina.
+            Guarde suas Endoorfinas. Quando os 45 dias terminarem, elas abrem sua entrada no Mundo Endoorfina.
           </div>
         </div>
       </div>

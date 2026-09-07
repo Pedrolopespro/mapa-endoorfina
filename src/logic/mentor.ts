@@ -31,20 +31,13 @@ export function actionChipsFor(habit: string | null): string[] {
   return ['Fazer um pouco', 'Tentar por alguns minutos', 'Criar outra ação']
 }
 
-/** "Moeda da Confiança" — o nome nasce da emoção escolhida (seção 6, Etapa 7). */
-const EMOTION_TO_NOUN: Record<string, string> = {
-  Orgulhoso: 'do Orgulho',
-  Livre: 'da Liberdade',
-  Confiante: 'da Confiança',
-  'No controle': 'do Controle',
-  Corajoso: 'da Coragem',
-  'Com energia': 'da Energia',
-}
-
-export function rewardNameFor(emotion: string | null): string {
-  if (!emotion) return 'Moeda da Confiança'
-  const noun = EMOTION_TO_NOUN[emotion]
-  return noun ? `Moeda ${noun}` : `Moeda de ${emotion}`
+// A moeda do app se chama "Endoorfinas" — nome fixo, não personalizado
+// pela emoção escolhida na Etapa 6 (isso já foi simplificado a pedido do
+// Pedro). Mantido como função — em vez de uma constante direto no
+// componente — só pra não precisar mexer em types.ts/mentorScript.ts se
+// a personalização voltar a fazer sentido depois.
+export function rewardNameFor(_emotion: string | null): string {
+  return 'Endoorfinas'
 }
 
 /** Declaração de fé em si mesmo (Etapa 8) — montada a partir das

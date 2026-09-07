@@ -5,27 +5,19 @@
 // src/lib/introPreference.ts).
 //
 // Simplificação assumida: o vídeo é um placeholder — sem arquivo real
-// ainda. Basta trocar o <VideoPlaceholder> por um <video> de verdade (ou
-// um embed do YouTube/Vimeo) quando o vídeo estiver pronto.
+// ainda (components/shared/VideoPlaceholder.tsx). Basta trocar por um
+// <video> de verdade (ou um embed do YouTube/Vimeo) quando o vídeo
+// estiver pronto — usado aqui e também no Dashboard.
 
 import { useNavigate } from 'react-router-dom'
 import { markIntroSeen } from '../lib/introPreference'
+import { VideoPlaceholder } from '../components/shared/VideoPlaceholder'
 
 const STEPS = [
   { title: 'Deixa', text: 'O Mentor te ajuda a reconhecer o que dispara o hábito que você quer mudar.' },
   { title: 'Rotina', text: 'Juntos, vocês montam uma ação pequena e realista para os próximos 45 dias.' },
-  { title: 'Recompensa', text: 'Cada dia cumprido vira moeda — e prova de que você é capaz de mudar.' },
+  { title: 'Recompensa', text: 'Cada dia cumprido vira Endoorfina — e prova de que você é capaz de mudar.' },
 ]
-
-function VideoPlaceholder() {
-  return (
-    <div className="video-placeholder">
-      <div className="video-placeholder-play">▶</div>
-      <div className="video-placeholder-label">Mensagem de boas-vindas do fundador</div>
-      <div className="video-placeholder-hint">(vídeo em breve)</div>
-    </div>
-  )
-}
 
 export function Apresentacao() {
   const navigate = useNavigate()
@@ -42,7 +34,7 @@ export function Apresentacao() {
   return (
     <div className="apresentacao-screen">
       <div className="apresentacao-content">
-        <VideoPlaceholder />
+        <VideoPlaceholder label="Mensagem de boas-vindas do fundador" />
 
         <h1 className="apresentacao-title">Bem-vindo ao Endoorfina 45</h1>
         <p className="apresentacao-lead">

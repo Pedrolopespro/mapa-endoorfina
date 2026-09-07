@@ -703,6 +703,22 @@ body {
   color: var(--text-secondary);
 }
 
+/* Versão compacta, usada no card do fundador dentro do Dashboard */
+.video-placeholder-compact {
+  aspect-ratio: 21 / 9;
+  gap: 4px;
+}
+
+.video-placeholder-compact .video-placeholder-play {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.dashboard-founder-card {
+  margin-bottom: 14px;
+}
+
 .apresentacao-title {
   font-size: 22px;
   font-weight: 700;

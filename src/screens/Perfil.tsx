@@ -11,7 +11,7 @@ export function Perfil() {
   const navigate = useNavigate()
   const j = state.journey
 
-  // Reinicia tudo: jornada, dashboard, moedas, check-ins — diferente do
+  // Reinicia tudo: jornada, dashboard, Endoorfinas, check-ins — diferente do
   // "Recomeçar" que agora existe dentro do próprio chat (esse só apaga as
   // respostas da conversa em andamento, sem afetar um dia já confirmado).
   function handleReset() {
@@ -65,7 +65,7 @@ export function Perfil() {
           Ver apresentação de novo
         </button>
         <button type="button" className="btn btn-ghost" onClick={handleReset}>
-          Reiniciar tudo (jornada, dashboard e moedas)
+          Reiniciar tudo (jornada, dashboard e Endoorfinas)
         </button>
       </div>
 
